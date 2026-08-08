@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { AuthModule } from './modules/auth/auth.module';
+import { User, RefreshToken, PasswordResetToken } from './database/entities';
 
 @Module({
   imports: [
@@ -18,13 +20,14 @@ import { TypeOrmModule } from '@nestjs/typeorm';
         username: configService.get('DB_USERNAME', 'finora'),
         password: configService.get('DB_PASSWORD', 'finora_password'),
         database: configService.get('DB_NAME', 'finora_dev'),
-        entities: ['dist/**/*.entity{.ts,.js}'],
+        entities: [User, RefreshToken, PasswordResetToken],
         migrations: ['dist/database/migrations/*{.ts,.js}'],
         migrationsTableName: 'typeorm_migrations',
         synchronize: false,
         logging: configService.get('NODE_ENV') !== 'production',
       }),
     }),
+    AuthModule,
   ],
   controllers: [],
   providers: [],
