@@ -10,6 +10,7 @@ import {
 } from 'typeorm';
 import { RefreshToken } from './refresh-token.entity';
 import { PasswordResetToken } from './password-reset-token.entity';
+import { AuditLog } from './audit-log.entity';
 
 @Entity('users')
 @Index('idx_users_email', ['email'])
@@ -69,4 +70,7 @@ export class User {
 
   @OneToMany(() => PasswordResetToken, (token) => token.user)
   passwordResetTokens: PasswordResetToken[];
+
+  @OneToMany(() => AuditLog, (log) => log.user)
+  auditLogs: AuditLog[];
 }
