@@ -1,5 +1,6 @@
-import { CssBaseline, ThemeProvider, createTheme } from '@mui/material'
-import { BrowserRouter } from 'react-router-dom'
+import { CssBaseline, ThemeProvider, createTheme, AppBar, Toolbar, Button } from '@mui/material'
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import CategoriesPage from './pages/CategoriesPage'
 
 const theme = createTheme({
   palette: {
@@ -17,10 +18,16 @@ function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <BrowserRouter>
-        <div>
-          <h1>🚀 Finora - Controle Financeiro Pessoal</h1>
-          <p>Frontend iniciado com sucesso!</p>
-        </div>
+        <AppBar position="static">
+          <Toolbar>
+            <Button color="inherit" component={Link} to="/">Home</Button>
+            <Button color="inherit" component={Link} to="/categories">Categorias</Button>
+          </Toolbar>
+        </AppBar>
+        <Routes>
+          <Route path="/" element={<div style={{ padding: 24 }}><h1>🚀 Finora - Controle Financeiro Pessoal</h1><p>Frontend iniciado com sucesso!</p></div>} />
+          <Route path="/categories" element={<CategoriesPage />} />
+        </Routes>
       </BrowserRouter>
     </ThemeProvider>
   )
