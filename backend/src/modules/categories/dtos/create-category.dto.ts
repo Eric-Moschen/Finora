@@ -4,7 +4,7 @@ export class CreateCategoryDto {
   @IsNotEmpty()
   @IsString()
   @MinLength(3)
-  @MaxLength(100)
+  @MaxLength(50)
   name: string;
 
   @IsOptional()

@@ -31,32 +31,33 @@
 
 ## 🚀 PRÓXIMAS FASES
 
-### FASE 4: Categorias (Estimado: 2-3 dias)
+### FASE 4: Categorias (100%)
 **Objetivo**: CRUD de categorias com isolamento por usuário
 
 **Tasks**:
-- [ ] Entity: Category (id, userId FK, name, color, icon, description, createdAt)
-- [ ] Migration SQL para criar tabela
-- [ ] DTOs: CreateCategoryDto, UpdateCategoryDto
-- [ ] CategoriesService:
-  - [ ] create(userId, dto)
-  - [ ] findAll(userId) - apenas categorias do usuário
-  - [ ] findOne(userId, categoryId)
-  - [ ] update(userId, categoryId, dto)
-  - [ ] delete(userId, categoryId)
-  - [ ] bulkDelete(userId, categoryIds) - para deletar múltiplas
-- [ ] CategoriesController com endpoints:
-  - [ ] GET /api/categories
-  - [ ] GET /api/categories/:id
-  - [ ] POST /api/categories
-  - [ ] PATCH /api/categories/:id
-  - [ ] DELETE /api/categories/:id
-- [ ] Validações:
-  - [ ] Nome único por usuário
-  - [ ] Comprimento: 3-50 caracteres
-  - [ ] Color: validação hex
-- [ ] Categoria "Sem Categoria" padrão ao criar usuário
-- [ ] Testes e documentação
+- [x] Entity: Category (id, userId FK, name, color, icon, description, createdAt)
+- [x] Migration SQL para criar tabela
+- [x] DTOs: CreateCategoryDto, UpdateCategoryDto, BulkDeleteCategoriesDto
+- [x] CategoriesService:
+  - [x] create(userId, dto)
+  - [x] findAll(userId) - apenas categorias do usuário
+  - [x] findOne(userId, categoryId)
+  - [x] update(userId, categoryId, dto)
+  - [x] delete(userId, categoryId)
+  - [x] bulkDelete(userId, categoryIds) - para deletar múltiplas
+- [x] CategoriesController com endpoints:
+  - [x] GET /api/categories
+  - [x] GET /api/categories/:id
+  - [x] POST /api/categories
+  - [x] PATCH /api/categories/:id
+  - [x] DELETE /api/categories/:id
+  - [x] DELETE /api/categories/bulk
+- [x] Validações:
+  - [x] Nome único por usuário
+  - [x] Comprimento: 3-50 caracteres
+  - [x] Color: validação hex
+- [x] Categoria "Sem Categoria" padrão ao criar usuário
+- [x] Testes e documentação
 
 **Bloqueadores**: Nenhum
 

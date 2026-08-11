@@ -1,11 +1,10 @@
-import { Controller, Get, Post, Patch, Delete, Body, Param, UseGuards, Req, HttpCode, HttpStatus } from '@nestjs/common';
+import { Controller, Get, Post, Patch, Delete, Body, Param, UseGuards, HttpCode, HttpStatus } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { User } from '@/database/entities';
 import { CategoriesService } from './categories.service';
-import { CreateCategoryDto, UpdateCategoryDto } from './dtos';
-import { Request } from 'express';
+import { BulkDeleteCategoriesDto, CreateCategoryDto, UpdateCategoryDto } from './dtos';
 
 @ApiTags('categories')
 @Controller('api/categories')
@@ -32,8 +31,16 @@ export class CategoriesController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Criar nova categoria' })
-  async create(@CurrentUser() user: User, @Body() dto: CreateCategoryDto, @Req() req: Request) {
+  async create(@CurrentUser() user: User, @Body() dto: CreateCategoryDto) {
     return this.categoriesService.create(user.id, dto);
+  }
+
+  @Delete('bulk')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Deletar multiplas categorias (soft delete)' })
+  async bulkDelete(@CurrentUser() user: User, @Body() dto: BulkDeleteCategoriesDto) {
+    return this.categoriesService.bulkDelete(user.id, dto.categoryIds);
   }
 
   @Patch(':id')

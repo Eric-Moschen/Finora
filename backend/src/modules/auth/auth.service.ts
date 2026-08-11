@@ -19,6 +19,7 @@ import {
   ForgotPasswordDto,
   ResetPasswordDto,
 } from './dtos';
+import { CategoriesService } from '../categories/categories.service';
 
 interface AuthResponse {
   accessToken: string;
@@ -46,6 +47,7 @@ export class AuthService {
     private passwordResetTokensRepository: Repository<PasswordResetToken>,
     private jwtService: JwtService,
     private configService: ConfigService,
+    private categoriesService: CategoriesService,
   ) {}
 
   async register(registerDto: RegisterDto): Promise<AuthResponse> {
@@ -73,6 +75,7 @@ export class AuthService {
 
     try {
       await this.usersRepository.save(user);
+      await this.categoriesService.createDefaultCategory(user.id);
     } catch (error) {
       this.logger.error('Error creating user:', error);
       throw new BadRequestException('Erro ao criar usuário');

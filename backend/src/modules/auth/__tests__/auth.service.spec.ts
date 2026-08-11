@@ -1,47 +1,74 @@
+import { ConflictException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { JwtService } from '@nestjs/jwt';
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
-import { JwtService } from '@nestjs/jwt';
-import { ConfigService } from '@nestjs/config';
-import { ConflictException, UnauthorizedException } from '@nestjs/common';
+import { hash } from 'argon2';
+import { PasswordResetToken, RefreshToken, User } from '@/database/entities';
+import { CategoriesService } from '../../categories/categories.service';
 import { AuthService } from '../auth.service';
-import { User, RefreshToken, PasswordResetToken } from '@/database/entities';
-import { RegisterDto, LoginDto } from '../dtos';
+
+jest.mock('argon2', () => ({
+  hash: jest.fn().mockResolvedValue('hashed-password'),
+  verify: jest.fn(),
+}));
+
+type MockRepository = {
+  findOne: jest.Mock;
+  create: jest.Mock;
+  save: jest.Mock;
+  update?: jest.Mock;
+  delete?: jest.Mock;
+};
+
+type MockCategoriesService = {
+  createDefaultCategory: jest.Mock;
+};
 
 describe('AuthService', () => {
   let service: AuthService;
-  let jwtService: JwtService;
-  let configService: ConfigService;
+  let usersRepository: MockRepository;
+  let refreshTokensRepository: MockRepository;
+  let categoriesService: MockCategoriesService;
 
   const mockUser = {
-    id: '123e4567-e89b-12d3-a456-426614174000',
+    id: '123e4567-e89b-42d3-a456-426614174000',
     email: 'test@example.com',
-    passwordHash: '$argon2id$v=19$m=19456$hash...',
+    passwordHash: 'hashed-password',
     fullName: 'Test User',
     loginAttempts: 0,
     lockedUntil: null,
     emailVerified: false,
-  };
+  } as User;
 
   beforeEach(async () => {
+    usersRepository = {
+      findOne: jest.fn(),
+      create: jest.fn(),
+      save: jest.fn(),
+    };
+
+    refreshTokensRepository = {
+      findOne: jest.fn(),
+      create: jest.fn(),
+      save: jest.fn(),
+      update: jest.fn(),
+    };
+
+    categoriesService = {
+      createDefaultCategory: jest.fn(),
+    };
+
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         AuthService,
         {
           provide: getRepositoryToken(User),
-          useValue: {
-            findOne: jest.fn(),
-            create: jest.fn(),
-            save: jest.fn(),
-          },
+          useValue: usersRepository,
         },
         {
           provide: getRepositoryToken(RefreshToken),
-          useValue: {
-            findOne: jest.fn(),
-            create: jest.fn(),
-            save: jest.fn(),
-            update: jest.fn(),
-          },
+          useValue: refreshTokensRepository,
         },
         {
           provide: getRepositoryToken(PasswordResetToken),
@@ -62,94 +89,72 @@ describe('AuthService', () => {
         {
           provide: ConfigService,
           useValue: {
-            get: jest.fn((key) => {
-              const config = {
+            get: jest.fn((key: string, fallback?: string) => {
+              const config: Record<string, string> = {
                 JWT_SECRET: 'test-secret',
                 JWT_REFRESH_SECRET: 'test-refresh-secret',
                 JWT_EXPIRATION: '3600',
                 JWT_REFRESH_EXPIRATION: '604800',
               };
-              return config[key];
+              return config[key] ?? fallback;
             }),
           },
+        },
+        {
+          provide: CategoriesService,
+          useValue: categoriesService,
         },
       ],
     }).compile();
 
     service = module.get<AuthService>(AuthService);
-    jwtService = module.get<JwtService>(JwtService);
-    configService = module.get<ConfigService>(ConfigService);
   });
 
   describe('register', () => {
-    it('should successfully register a new user', async () => {
-      const registerDto: RegisterDto = {
-        email: 'newuser@example.com',
-        password: 'TestPassword@123',
-        fullName: 'New User',
-      };
+    it('registers a new user, creates the default category, and returns tokens', async () => {
+      usersRepository.findOne.mockResolvedValue(null);
+      usersRepository.create.mockReturnValue(mockUser);
+      usersRepository.save.mockResolvedValue(mockUser);
+      refreshTokensRepository.create.mockReturnValue({} as RefreshToken);
+      refreshTokensRepository.save.mockResolvedValue({} as RefreshToken);
+      categoriesService.createDefaultCategory.mockResolvedValue({} as any);
 
-      const usersRepository = Test.createTestingModule({}).createNestApplication()
-        .get(getRepositoryToken(User));
+      await expect(
+        service.register({
+          email: mockUser.email,
+          password: 'TestPassword@123',
+          fullName: mockUser.fullName,
+        }),
+      ).resolves.toEqual({
+        accessToken: 'mock-token',
+        refreshToken: 'mock-token',
+        user: {
+          id: mockUser.id,
+          email: mockUser.email,
+          fullName: mockUser.fullName,
+        },
+      });
 
-      jest
-        .spyOn(usersRepository, 'findOne')
-        .mockResolvedValue(null);
-
-      jest
-        .spyOn(usersRepository, 'create')
-        .mockReturnValue(mockUser as any);
-
-      jest
-        .spyOn(usersRepository, 'save')
-        .mockResolvedValue(mockUser as any);
-
-      // Note: This test needs to be adjusted for actual testing
-      // For now, it's a placeholder to show structure
+      expect(hash).toHaveBeenCalledWith('TestPassword@123');
+      expect(usersRepository.create).toHaveBeenCalledWith({
+        email: mockUser.email,
+        passwordHash: 'hashed-password',
+        fullName: mockUser.fullName,
+        emailVerified: false,
+      });
+      expect(categoriesService.createDefaultCategory).toHaveBeenCalledWith(mockUser.id);
     });
 
-    it('should throw ConflictException if email already exists', async () => {
-      const registerDto: RegisterDto = {
-        email: 'test@example.com',
-        password: 'TestPassword@123',
-        fullName: 'Test User',
-      };
+    it('throws ConflictException if email already exists', async () => {
+      usersRepository.findOne.mockResolvedValue(mockUser);
 
-      // Test structure placeholder
-    });
-  });
-
-  describe('login', () => {
-    it('should successfully login with correct credentials', async () => {
-      const loginDto: LoginDto = {
-        email: 'test@example.com',
-        password: 'TestPassword@123',
-      };
-
-      // Test structure placeholder
-    });
-
-    it('should throw UnauthorizedException with incorrect password', async () => {
-      const loginDto: LoginDto = {
-        email: 'test@example.com',
-        password: 'WrongPassword@123',
-      };
-
-      // Test structure placeholder
-    });
-
-    it('should lock account after MAX_LOGIN_ATTEMPTS failures', async () => {
-      // Test structure placeholder
-    });
-  });
-
-  describe('validateUser', () => {
-    it('should return user if found', async () => {
-      // Test structure placeholder
-    });
-
-    it('should return null if user not found', async () => {
-      // Test structure placeholder
+      await expect(
+        service.register({
+          email: mockUser.email,
+          password: 'TestPassword@123',
+          fullName: mockUser.fullName,
+        }),
+      ).rejects.toBeInstanceOf(ConflictException);
     });
   });
 });
