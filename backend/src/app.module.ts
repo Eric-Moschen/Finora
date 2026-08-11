@@ -4,7 +4,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
 import { CategoriesModule } from './modules/categories/categories.module';
-import { User, RefreshToken, PasswordResetToken, AuditLog, Category } from './database/entities';
+import { AccountsModule } from './modules/accounts/accounts.module';
+import { User, RefreshToken, PasswordResetToken, AuditLog, Category, Account, Payment } from './database/entities';
 
 @Module({
   imports: [
@@ -22,7 +23,7 @@ import { User, RefreshToken, PasswordResetToken, AuditLog, Category } from './da
         username: configService.get('DB_USERNAME', 'finora'),
         password: configService.get('DB_PASSWORD', 'finora_password'),
         database: configService.get('DB_NAME', 'finora_dev'),
-        entities: [User, RefreshToken, PasswordResetToken, AuditLog, Category],
+        entities: [User, RefreshToken, PasswordResetToken, AuditLog, Category, Account, Payment],
         migrations: ['dist/database/migrations/*{.ts,.js}'],
         migrationsTableName: 'typeorm_migrations',
         synchronize: false,
@@ -32,6 +33,7 @@ import { User, RefreshToken, PasswordResetToken, AuditLog, Category } from './da
     AuthModule,
     UsersModule,
     CategoriesModule,
+    AccountsModule,
   ],
   controllers: [],
   providers: [],

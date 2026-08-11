@@ -12,6 +12,7 @@ import { RefreshToken } from './refresh-token.entity';
 import { PasswordResetToken } from './password-reset-token.entity';
 import { AuditLog } from './audit-log.entity';
 import { Category } from './category.entity';
+import { Account } from './account.entity';
 
 @Entity('users')
 @Index('idx_users_email', ['email'])
@@ -77,4 +78,7 @@ export class User {
 
   @OneToMany(() => Category, (category) => category.user)
   categories: Category[];
+
+  @OneToMany(() => Account, (account) => account.user)
+  accounts: Account[];
 }

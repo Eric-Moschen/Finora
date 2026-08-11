@@ -63,7 +63,7 @@
 
 ---
 
-### FASE 5: Contas (3-4 dias)
+### FASE 5: Contas (100%)
 **Objetivo**: Criar diferentes tipos de contas com rastreamento de pagamentos
 
 **Types de Conta**:
@@ -72,57 +72,60 @@
 3. **Installment** - Parcelado (carro, móvel)
 
 **Tasks**:
-- [ ] Entity: Account
+- [x] Entity: Account
   ```
   id, userId FK, categoryId FK, name, type (FIXED/VARIABLE/INSTALLMENT),
   description, initialValue, currentBalance, status (ACTIVE/PAUSED/CLOSED),
   color, createdAt, updatedAt, deletedAt
   ```
 
-- [ ] Entity: Payment
+- [x] Entity: Payment
   ```
   id, accountId FK, date, amount, method (DEBIT/CREDIT/TRANSFER/CASH),
   status (PENDING/PAID/OVERDUE), notes, createdAt, updatedAt
   ```
 
-- [ ] DTOs:
-  - [ ] CreateAccountDto (type, categoryId, name, description, initialValue)
-  - [ ] UpdateAccountDto
-  - [ ] CreatePaymentDto (date, amount, method, status)
-  - [ ] UpdatePaymentDto
+- [x] DTOs:
+  - [x] CreateAccountDto (type, categoryId, name, description, initialValue)
+  - [x] UpdateAccountDto
+  - [x] CreatePaymentDto (date, amount, method, status)
+  - [x] UpdatePaymentDto
+  - [x] AccountFiltersDto, PaymentFiltersDto, UpdateAccountStatusDto
 
-- [ ] AccountsService:
-  - [ ] create(userId, dto)
-  - [ ] findAll(userId, filters) - com paginação
-  - [ ] findOne(userId, accountId)
-  - [ ] update(userId, accountId, dto)
-  - [ ] updateStatus(userId, accountId, status)
-  - [ ] getBalance(userId, accountId)
+- [x] AccountsService:
+  - [x] create(userId, dto)
+  - [x] findAll(userId, filters) - com paginacao
+  - [x] findOne(userId, accountId)
+  - [x] update(userId, accountId, dto)
+  - [x] updateStatus(userId, accountId, status)
+  - [x] getBalance(userId, accountId)
 
-- [ ] PaymentsService:
-  - [ ] recordPayment(userId, accountId, dto)
-  - [ ] getPaymentsByAccount(userId, accountId, dateRange)
-  - [ ] updatePayment(userId, paymentId, dto)
-  - [ ] deletePayment(userId, paymentId)
+- [x] PaymentsService:
+  - [x] recordPayment(userId, accountId, dto)
+  - [x] getPaymentsByAccount(userId, accountId, dateRange)
+  - [x] updatePayment(userId, paymentId, dto)
+  - [x] deletePayment(userId, paymentId)
 
-- [ ] Controllers com endpoints:
-  - [ ] GET /api/accounts
-  - [ ] POST /api/accounts
-  - [ ] GET /api/accounts/:id
-  - [ ] PATCH /api/accounts/:id
-  - [ ] POST /api/accounts/:id/payments
-  - [ ] GET /api/accounts/:id/payments
-  - [ ] PATCH /api/payments/:id
-  - [ ] DELETE /api/payments/:id
+- [x] Controllers com endpoints:
+  - [x] GET /api/accounts
+  - [x] POST /api/accounts
+  - [x] GET /api/accounts/:id
+  - [x] PATCH /api/accounts/:id
+  - [x] PATCH /api/accounts/:id/status
+  - [x] GET /api/accounts/:id/balance
+  - [x] POST /api/accounts/:id/payments
+  - [x] GET /api/accounts/:id/payments
+  - [x] PATCH /api/payments/:id
+  - [x] DELETE /api/payments/:id
 
-- [ ] Validações:
-  - [ ] Saldo nunca negativo em contas variáveis
-  - [ ] Data de pagamento não pode ser futura (exceto agendamentos)
-  - [ ] Valor deve ser positivo
+- [x] Validacoes:
+  - [x] Saldo nunca negativo em contas variaveis
+  - [x] Data de pagamento nao pode ser futura (exceto agendamentos)
+  - [x] Valor deve ser positivo
   
-- [ ] Testes
+- [x] Testes e documentacao
 
-**Bloqueadores**: FASE 4 (categorias)
+**Bloqueadores**: FASE 4 (categorias) - concluida
 
 ---
 
