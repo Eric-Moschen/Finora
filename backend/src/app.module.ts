@@ -5,6 +5,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
 import { CategoriesModule } from './modules/categories/categories.module';
 import { AccountsModule } from './modules/accounts/accounts.module';
+import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { User, RefreshToken, PasswordResetToken, AuditLog, Category, Account, Payment } from './database/entities';
 
 @Module({
@@ -34,6 +35,7 @@ import { User, RefreshToken, PasswordResetToken, AuditLog, Category, Account, Pa
     UsersModule,
     CategoriesModule,
     AccountsModule,
+    DashboardModule,
   ],
   controllers: [],
   providers: [],

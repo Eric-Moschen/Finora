@@ -129,30 +129,33 @@
 
 ---
 
-### FASE 6: Dashboard (2-3 dias)
+### FASE 6: Dashboard (Backend + Frontend inicial concluido)
 **Objetivo**: KPIs e visualização de dados
 
 **Features**:
-- [ ] Total de gastos (mês atual)
-- [ ] Gasto por categoria (top 5)
-- [ ] Contas por status
-- [ ] Próximas contas a vencer
-- [ ] Saldo disponível
-- [ ] Gráficos:
-  - [ ] Pizza: gastos por categoria
-  - [ ] Linha: evolução de gastos (últimos 6 meses)
-  - [ ] Barra: contas por tipo
+- [x] Total de gastos (mês atual)
+- [x] Gasto por categoria (top 5)
+- [x] Contas por status
+- [x] Próximas contas a vencer
+- [x] Saldo disponível
+- [x] Gráficos:
+  - [x] Pizza: gastos por categoria
+  - [x] Linha: evolução de gastos (últimos 6 meses)
+  - [x] Barra: contas por tipo
+  - [x] Barra: contas por status
 
 **Tasks**:
-- [ ] Entity: Dashboard (cache de KPIs)
-- [ ] DashboardService:
-  - [ ] getTotals(userId)
-  - [ ] getMonthlyTrend(userId, months)
-  - [ ] getExpensesByCategory(userId)
-  - [ ] getUpcomingAccounts(userId)
+- [ ] Entity: Dashboard (cache de KPIs) - adiado; cache Redis opcional na fase 13+
+- [x] DashboardService:
+  - [x] getTotals(userId)
+  - [x] getMonthlyTrend(userId, months)
+  - [x] getExpensesByCategory(userId)
+  - [x] getUpcomingAccounts(userId)
+  - [x] getAccountsByStatus(userId)
+  - [x] getAccountsByType(userId)
   
-- [ ] DashboardController (GET /api/dashboard/*)
-- [ ] Frontend com React + Recharts/Chart.js
+- [x] DashboardController (GET /api/dashboard/*)
+- [x] Frontend com React + Recharts/Chart.js
 - [ ] Cache com Redis (opcional para fase 13+)
 
 **Bloqueadores**: FASE 5 (contas)
@@ -390,6 +393,6 @@
 
 ---
 
-**Versão**: 0.3.0  
-**Última atualização**: 2026-08-07  
-**Status**: Fase 3 Completa | Pronto para Fase 4
+**Versão**: 0.6.0  
+**Última atualização**: 2026-08-17  
+**Status**: Fase 6 core concluida | Pronto para Fase 7

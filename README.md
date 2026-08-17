@@ -108,6 +108,9 @@ finora/
 - [Banco de Dados](./docs/database.md)
 - [API](./docs/api.md)
 - [Autenticação](./docs/authentication.md)
+- [Categorias](./docs/categories.md)
+- [Contas e Pagamentos](./docs/accounts.md)
+- [Dashboard](./docs/dashboard.md)
 - [Segurança](./docs/security.md)
 - [Deployment](./docs/deployment.md)
 
@@ -196,11 +199,11 @@ Principais variáveis:
 
 - [x] **FASE 0**: Análise & Decisões
 - [x] **FASE 1**: Fundação (setup, Docker, estrutura)
-- [ ] **FASE 2**: Autenticação (cadastro, login, segurança)
-- [ ] **FASE 3**: Usuários (perfil, configurações)
-- [ ] **FASE 4**: Categorias (CRUD)
-- [ ] **FASE 5**: Contas (variáveis, fixas, parceladas)
-- [ ] **FASE 6**: Dashboard (KPIs, gráficos)
+- [x] **FASE 2**: Autenticação (cadastro, login, segurança)
+- [x] **FASE 3**: Usuários (perfil, configurações)
+- [x] **FASE 4**: Categorias (CRUD)
+- [x] **FASE 5**: Contas (variáveis, fixas, parceladas)
+- [x] **FASE 6**: Dashboard (KPIs, gráficos)
 - [ ] **FASE 7**: Relatórios (mensal, anual, customizado)
 - [ ] **FASE 8**: Previsões (projeções financeiras)
 - [ ] **FASE 9**: Notificações (internas)
@@ -227,5 +230,5 @@ MIT
 ---
 
 **Status**: Em desenvolvimento 🚧
-**Versão**: 0.1.0
-**Última atualização**: 2026-08-07
+**Versão**: 0.6.0
+**Última atualização**: 2026-08-17
