@@ -12,7 +12,7 @@ import { User, RefreshToken, PasswordResetToken, AuditLog, Category, Account, Pa
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      envFilePath: '.env',
+      envFilePath: ['.env', '../.env'],
     }),
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
@@ -20,9 +20,9 @@ import { User, RefreshToken, PasswordResetToken, AuditLog, Category, Account, Pa
       useFactory: (configService: ConfigService) => ({
         type: 'postgres',
         host: configService.get('DB_HOST', 'localhost'),
-        port: configService.get('DB_PORT', 5432),
+        port: Number(configService.get('DB_PORT', 5432)),
         username: configService.get('DB_USERNAME', 'finora'),
-        password: configService.get('DB_PASSWORD', 'finora_password'),
+        password: configService.get('DB_PASSWORD', 'finora_dev_password'),
         database: configService.get('DB_NAME', 'finora_dev'),
         entities: [User, RefreshToken, PasswordResetToken, AuditLog, Category, Account, Payment],
         migrations: ['dist/database/migrations/*{.ts,.js}'],

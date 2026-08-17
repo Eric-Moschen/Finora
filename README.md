@@ -63,6 +63,22 @@ npm install
 npm run dev
 ```
 
+### Erro de senha do PostgreSQL
+
+Se o backend iniciar com `password authentication failed for user "finora"`, confira qual PostgreSQL esta respondendo na porta `5432`.
+
+As credenciais de desenvolvimento esperadas pelo projeto sao:
+
+```bash
+DB_HOST=localhost
+DB_PORT=5432
+DB_USERNAME=finora
+DB_PASSWORD=finora_dev_password
+DB_NAME=finora_dev
+```
+
+Quando o banco foi criado antes com outra senha, atualizar `docker-compose.yml` ou `.env` nao altera a senha gravada no volume existente. Nesse caso, use um `.env` com a senha real do banco atual ou recrie apenas o banco de desenvolvimento com `docker compose down -v` antes de subir os containers novamente.
+
 ## 📁 Estrutura do Projeto
 
 ```
